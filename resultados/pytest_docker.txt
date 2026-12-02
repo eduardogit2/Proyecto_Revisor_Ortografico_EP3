@@ -1,0 +1,236 @@
+ Container revisor-ortografico-ep3-pruebas-run-31e306839f57 Creating 
+ Container revisor-ortografico-ep3-pruebas-run-31e306839f57 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.13
+cachedir: .pytest_cache
+rootdir: /proyecto
+plugins: locust-2.47.0, anyio-4.16.0
+collecting ... collected 41 items
+
+pruebas/test_api.py::test_salud PASSED                                   [  2%]
+pruebas/test_api.py::test_swagger PASSED                                 [  4%]
+pruebas/test_api.py::test_sin_clave PASSED                               [  7%]
+pruebas/test_api.py::test_clave_mala PASSED                              [  9%]
+pruebas/test_api.py::test_tipo_invalido PASSED                           [ 12%]
+pruebas/test_api.py::test_imagen_invalida PASSED                         [ 14%]
+pruebas/test_api.py::test_sin_archivo PASSED                             [ 17%]
+pruebas/test_api.py::test_tamano PASSED                                  [ 19%]
+pruebas/test_api.py::test_formato_falso PASSED                           [ 21%]
+pruebas/test_api.py::test_png PASSED                                     [ 24%]
+pruebas/test_api.py::test_jpeg PASSED                                    [ 26%]
+pruebas/test_api.py::test_historial PASSED                               [ 29%]
+pruebas/test_api.py::test_metricas PASSED                                [ 31%]
+pruebas/test_api.py::test_limite PASSED                                  [ 34%]
+pruebas/test_api.py::test_modelo_no_disponible PASSED                    [ 36%]
+pruebas/test_api.py::test_respuesta_invalida PASSED                      [ 39%]
+pruebas/test_api.py::test_percentil PASSED                               [ 41%]
+pruebas/test_api.py::test_historial_protegido PASSED                     [ 43%]
+pruebas/test_api.py::test_metricas_protegidas PASSED                     [ 46%]
+pruebas/test_integracion.py::test_limpia_real FAILED                     [ 48%]
+pruebas/test_integracion.py::test_falta_real FAILED                      [ 51%]
+pruebas/test_integracion.py::test_sin_texto_real FAILED                  [ 53%]
+pruebas/test_integracion.py::test_borrosa_real FAILED                    [ 56%]
+pruebas/test_integracion.py::test_tilde_real FAILED                      [ 58%]
+pruebas/test_integracion.py::test_salud_real PASSED                      [ 60%]
+pruebas/test_integracion.py::test_sin_clave_real PASSED                  [ 63%]
+pruebas/test_integracion.py::test_clave_mala_real PASSED                 [ 65%]
+pruebas/test_integracion.py::test_archivo_invalido_real FAILED           [ 68%]
+pruebas/test_integracion.py::test_tipo_invalido_real FAILED              [ 70%]
+pruebas/test_integracion.py::test_tamano_real FAILED                     [ 73%]
+pruebas/test_integracion.py::test_historial_y_metricas_real FAILED       [ 75%]
+pruebas/test_modelo.py::test_palabra_correcta_no_se_marca PASSED         [ 78%]
+pruebas/test_modelo.py::test_no_palabra_se_marca_con_sugerencia PASSED   [ 80%]
+pruebas/test_modelo.py::test_tilde_omitida PASSED                        [ 82%]
+pruebas/test_modelo.py::test_mayuscula_se_respeta PASSED                 [ 85%]
+pruebas/test_modelo.py::test_baja_confianza_es_dudosa_no_falta PASSED    [ 87%]
+pruebas/test_modelo.py::test_palabras_cortas_se_ignoran PASSED           [ 90%]
+pruebas/test_modelo.py::test_numeros_y_signos_se_ignoran PASSED          [ 92%]
+pruebas/test_modelo.py::test_cada_falta_trae_motivo_y_caja PASSED        [ 95%]
+pruebas/test_modelo.py::test_imagen_real_sin_faltas PASSED               [ 97%]
+pruebas/test_modelo.py::test_imagen_real_con_falta PASSED                [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_limpia_real _______________________________
+
+img_limpia = PosixPath('/proyecto/datos/imagenes/img_006.png')
+
+>   def test_limpia_real(img_limpia): assert revisar(img_limpia.read_bytes())['decision']=='APROBAR'
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+pruebas/test_integracion.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+datos = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x04\xb0\x00\x00\x01n\x08\x02\x00\x00\x00\x1eOv`\x00\x00V\xacIDATx\xda\xe...x00\x01!\x00\x00\x00\x00\x80\x80\x10\x00\x00\x00\x00\xa0f\xff\x07\xd9\xbeH\xd2m\x035\xe8\x00\x00\x00\x00IEND\xaeB`\x82'
+
+    def revisar(datos):
+        r=requests.post(URL+'/v1/revisiones', headers={'X-API-Key':os.environ['API_KEY']},
+                        files={'archivo':('prueba.png',datos,'image/png')}, verify=False,timeout=75)
+>       assert r.status_code==200, r.text
+E       AssertionError: {"detail":"Límite de solicitudes por minuto excedido"}
+E       assert 429 == 200
+E        +  where 429 = <Response [429]>.status_code
+
+pruebas/test_integracion.py:16: AssertionError
+_______________________________ test_falta_real ________________________________
+
+img_con_falta = (PosixPath('/proyecto/datos/imagenes/img_013.png'), {'archivo': 'img_013.png', 'particion': 'test', 'dificultad': 'facil', 'tiene_faltas': '1', ...})
+
+    def test_falta_real(img_con_falta):
+>       r=revisar(img_con_falta[0].read_bytes()); assert r['decision']=='CORREGIR' and r['faltas']
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+pruebas/test_integracion.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+datos = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x03\xe8\x00\x00\x01\xfe\x08\x02\x00\x00\x00\x80\xd1\xb3\x1c\x00\x00~\xbc...\x08\xdc\x01\x00\x00\x00\x10\xb8\x03\x00\x00\x00\x10B\x08\xf1\xff\xaej\x03\xb7%\xa2\xfa/\x00\x00\x00\x00IEND\xaeB`\x82'
+
+    def revisar(datos):
+        r=requests.post(URL+'/v1/revisiones', headers={'X-API-Key':os.environ['API_KEY']},
+                        files={'archivo':('prueba.png',datos,'image/png')}, verify=False,timeout=75)
+>       assert r.status_code==200, r.text
+E       AssertionError: {"detail":"Límite de solicitudes por minuto excedido"}
+E       assert 429 == 200
+E        +  where 429 = <Response [429]>.status_code
+
+pruebas/test_integracion.py:16: AssertionError
+_____________________________ test_sin_texto_real ______________________________
+
+    def test_sin_texto_real():
+        b=io.BytesIO(); Image.new('RGB',(800,400),'white').save(b,'PNG')
+>       assert revisar(b.getvalue())['decision']=='REVISION_MANUAL'
+               ^^^^^^^^^^^^^^^^^^^^^
+
+pruebas/test_integracion.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+datos = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x03 \x00\x00\x01\x90\x08\x02\x00\x00\x00\xd9G\x93c\x00\x00\x07&IDATx\x9c...X\x00\x001\x83\x05\x00\x103X\x00\x001\x83\x05\x00\x103X\x00\x00\xb1\x0b\x15S\x06\x1dZBu?\x00\x00\x00\x00IEND\xaeB`\x82'
+
+    def revisar(datos):
+        r=requests.post(URL+'/v1/revisiones', headers={'X-API-Key':os.environ['API_KEY']},
+                        files={'archivo':('prueba.png',datos,'image/png')}, verify=False,timeout=75)
+>       assert r.status_code==200, r.text
+E       AssertionError: {"detail":"Límite de solicitudes por minuto excedido"}
+E       assert 429 == 200
+E        +  where 429 = <Response [429]>.status_code
+
+pruebas/test_integracion.py:16: AssertionError
+______________________________ test_borrosa_real _______________________________
+
+img_con_falta = (PosixPath('/proyecto/datos/imagenes/img_013.png'), {'archivo': 'img_013.png', 'particion': 'test', 'dificultad': 'facil', 'tiene_faltas': '1', ...})
+
+    def test_borrosa_real(img_con_falta):
+        b=io.BytesIO()
+        with Image.open(img_con_falta[0]) as im: im.convert('RGB').filter(ImageFilter.GaussianBlur(50)).save(b,'PNG')
+>       r=revisar(b.getvalue()); assert r['decision']=='REVISION_MANUAL', r
+          ^^^^^^^^^^^^^^^^^^^^^
+
+pruebas/test_integracion.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+datos = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x03\xe8\x00\x00\x01\xfe\x08\x02\x00\x00\x00\x80\xd1\xb3\x1c\x00\x00\xeb\...fc\x9c\xb7\x92]Z\xc4\x059\xe5\xdd\xa2\x9f\'\xcd\x1d\x0e\xc7{\xf1\xff\x00e\xd8\x81\xe6"`/\x00\x00\x00\x00IEND\xaeB`\x82'
+
+    def revisar(datos):
+        r=requests.post(URL+'/v1/revisiones', headers={'X-API-Key':os.environ['API_KEY']},
+                        files={'archivo':('prueba.png',datos,'image/png')}, verify=False,timeout=75)
+>       assert r.status_code==200, r.text
+E       AssertionError: {"detail":"Límite de solicitudes por minuto excedido"}
+E       assert 429 == 200
+E        +  where 429 = <Response [429]>.status_code
+
+pruebas/test_integracion.py:16: AssertionError
+_______________________________ test_tilde_real ________________________________
+
+etiquetas = [{'archivo': 'img_000.png', 'particion': 'train', 'dificultad': 'facil', 'tiene_faltas': '1', ...}, {'archivo': 'img_0...tas': '1', ...}, {'archivo': 'img_005.png', 'particion': 'test', 'dificultad': 'media', 'tiene_faltas': '1', ...}, ...]
+
+    def test_tilde_real(etiquetas):
+        # Se utiliza una imagen real de test cuyo error de tilde está etiquetado.
+        fila=next(f for f in etiquetas if f['particion']=='test' and 'tilde' in f['tipos'] and f['dificultad']=='facil')
+        p=Path(__file__).resolve().parents[1]/'datos'/'imagenes'/fila['archivo']
+>       r=revisar(p.read_bytes()); assert any(x['tipo']=='tilde' for x in r['faltas']), r
+          ^^^^^^^^^^^^^^^^^^^^^^^
+
+pruebas/test_integracion.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+datos = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x04\xb0\x00\x00\x01n\x08\x02\x00\x00\x00\x1eOv`\x00\x00VGIDATx\xda\xed\x...\x80\x10\x00\x00\x00\x00@@\x08\x00\x00\x00\x00\xd0\x89\xff\x03ZS\x14\xa0\xc3\xc4\xc7\x15\x00\x00\x00\x00IEND\xaeB`\x82'
+
+    def revisar(datos):
+        r=requests.post(URL+'/v1/revisiones', headers={'X-API-Key':os.environ['API_KEY']},
+                        files={'archivo':('prueba.png',datos,'image/png')}, verify=False,timeout=75)
+>       assert r.status_code==200, r.text
+E       AssertionError: {"detail":"Límite de solicitudes por minuto excedido"}
+E       assert 429 == 200
+E        +  where 429 = <Response [429]>.status_code
+
+pruebas/test_integracion.py:16: AssertionError
+__________________________ test_archivo_invalido_real __________________________
+
+    def test_archivo_invalido_real():
+        r = requests.post(URL+'/v1/revisiones', headers={'X-API-Key':os.environ['API_KEY']}, files={'archivo':('a.png',b'no es imagen','image/png')}, verify=False, timeout=10)
+>       assert r.status_code == 400
+E       assert 429 == 400
+E        +  where 429 = <Response [429]>.status_code
+
+pruebas/test_integracion.py:57: AssertionError
+___________________________ test_tipo_invalido_real ____________________________
+
+    def test_tipo_invalido_real():
+        r = requests.post(URL+'/v1/revisiones', headers={'X-API-Key':os.environ['API_KEY']}, files={'archivo':('a.txt',b'hola','text/plain')}, verify=False, timeout=10)
+>       assert r.status_code == 415
+E       assert 429 == 415
+E        +  where 429 = <Response [429]>.status_code
+
+pruebas/test_integracion.py:62: AssertionError
+_______________________________ test_tamano_real _______________________________
+
+    def test_tamano_real():
+        r = requests.post(URL+'/v1/revisiones', headers={'X-API-Key':os.environ['API_KEY']}, files={'archivo':('a.png',b'x'*(5*1024*1024+1),'image/png')}, verify=False, timeout=10)
+>       assert r.status_code == 413
+E       assert 429 == 413
+E        +  where 429 = <Response [429]>.status_code
+
+pruebas/test_integracion.py:67: AssertionError
+________________________ test_historial_y_metricas_real ________________________
+
+img_limpia = PosixPath('/proyecto/datos/imagenes/img_006.png')
+
+    def test_historial_y_metricas_real(img_limpia):
+>       revision = revisar(img_limpia.read_bytes())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+pruebas/test_integracion.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+datos = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x04\xb0\x00\x00\x01n\x08\x02\x00\x00\x00\x1eOv`\x00\x00V\xacIDATx\xda\xe...x00\x01!\x00\x00\x00\x00\x80\x80\x10\x00\x00\x00\x00\xa0f\xff\x07\xd9\xbeH\xd2m\x035\xe8\x00\x00\x00\x00IEND\xaeB`\x82'
+
+    def revisar(datos):
+        r=requests.post(URL+'/v1/revisiones', headers={'X-API-Key':os.environ['API_KEY']},
+                        files={'archivo':('prueba.png',datos,'image/png')}, verify=False,timeout=75)
+>       assert r.status_code==200, r.text
+E       AssertionError: {"detail":"Límite de solicitudes por minuto excedido"}
+E       assert 429 == 200
+E        +  where 429 = <Response [429]>.status_code
+
+pruebas/test_integracion.py:16: AssertionError
+=============================== warnings summary ===============================
+../usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+pruebas/test_integracion.py: 12 warnings
+  /usr/local/lib/python3.13/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'gateway'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED pruebas/test_integracion.py::test_limpia_real - AssertionError: {"deta...
+FAILED pruebas/test_integracion.py::test_falta_real - AssertionError: {"detai...
+FAILED pruebas/test_integracion.py::test_sin_texto_real - AssertionError: {"d...
+FAILED pruebas/test_integracion.py::test_borrosa_real - AssertionError: {"det...
+FAILED pruebas/test_integracion.py::test_tilde_real - AssertionError: {"detai...
+FAILED pruebas/test_integracion.py::test_archivo_invalido_real - assert 429 =...
+FAILED pruebas/test_integracion.py::test_tipo_invalido_real - assert 429 == 415
+FAILED pruebas/test_integracion.py::test_tamano_real - assert 429 == 413
+FAILED pruebas/test_integracion.py::test_historial_y_metricas_real - Assertio...
+================== 9 failed, 32 passed, 13 warnings in 3.65s ===================
+

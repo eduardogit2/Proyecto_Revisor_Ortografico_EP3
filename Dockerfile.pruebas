@@ -1,0 +1,7 @@
+FROM python:3.13-slim
+WORKDIR /proyecto
+RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources && apt-get update && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-spa && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt requirements.api.txt requirements.dev.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -r requirements.dev.txt
+ENV PYTHONPATH=/proyecto OMP_THREAD_LIMIT=1
+CMD ["pytest", "pruebas", "-v"]

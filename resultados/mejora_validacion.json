@@ -1,0 +1,14 @@
+{
+  "archivo_mib": 7,
+  "repeticiones": 7,
+  "antes_lectura_completa": {
+    "mediana_ms": 0.348,
+    "pico_memoria_mib": 7.0
+  },
+  "despues_lectura_acotada": {
+    "mediana_ms": 0.209,
+    "pico_memoria_mib": 5.0
+  },
+  "reduccion_memoria_pct": 28.57,
+  "alcance": "Solo asignaciones Python de la lectura; no incluye multipart, gateway ni OCR."
+}

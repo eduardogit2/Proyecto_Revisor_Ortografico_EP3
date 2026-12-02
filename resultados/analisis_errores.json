@@ -1,0 +1,190 @@
+{
+  "modelo": "1.0.0",
+  "particion": "test",
+  "imagenes": 60,
+  "totales": {
+    "VP_palabra": 48,
+    "FN_palabra": 3,
+    "FP_palabra": 1,
+    "imagen_VP": 33,
+    "imagen_VN": 26,
+    "imagen_FP": 1
+  },
+  "casos": [
+    {
+      "archivo": "img_007.png",
+      "dificultad": "media",
+      "texto_etiquetado": "Taller de inteligencia artificial / Inbita a tus compañeros y a tu familia / Cupos lmitados por orden de llegada",
+      "texto_ocr": "Taller de inteligencia artificial Inbita a tus compañeros y a tu familia Cupos Imitados por orden de llegada",
+      "decision": "CORREGIR",
+      "clasificacion_imagen": "VP",
+      "faltas_reales": [
+        "lmitados",
+        "inbita"
+      ],
+      "faltas_omitidas": [
+        {
+          "falta_real": "lmitados",
+          "correccion": "limitados",
+          "tokens_ocr_cercanos": [
+            {
+              "token_ocr": "Imitados",
+              "confianza": 92.0,
+              "estado": "ok"
+            }
+          ]
+        }
+      ],
+      "marcas_sin_correspondencia": [],
+      "faltas_detectadas": [
+        {
+          "palabra": "Inbita",
+          "tipo": "letras",
+          "distancia": 1,
+          "sugerencias": [
+            "Invita",
+            "Incita"
+          ],
+          "confianza_ocr": 92.0,
+          "caja": {
+            "x": 64,
+            "y": 167,
+            "ancho": 85,
+            "alto": 25
+          },
+          "linea": 2,
+          "motivo": "'Inbita' no existe en el vocabulario. La palabra mas cercana es 'Invita' (distancia de edicion 1)."
+        }
+      ],
+      "dudosas": []
+    },
+    {
+      "archivo": "img_015.png",
+      "dificultad": "dificil",
+      "texto_etiquetado": "Taller de inteligencia artificial / Consulta los requisitos con tu coordinador académico / Entrada liberada para estudiantes",
+      "texto_ocr": "Taller de inteligencia artificial Consulta los requisitos con tu coordinador académico. Entrada liberada para estadiantes",
+      "decision": "CORREGIR",
+      "clasificacion_imagen": "FP",
+      "faltas_reales": [],
+      "faltas_omitidas": [],
+      "marcas_sin_correspondencia": [
+        "estadiantes"
+      ],
+      "faltas_detectadas": [
+        {
+          "palabra": "estadiantes",
+          "tipo": "letras",
+          "distancia": 1,
+          "sugerencias": [
+            "estudiantes"
+          ],
+          "confianza_ocr": 64.0,
+          "caja": {
+            "x": 272,
+            "y": 229,
+            "ancho": 108,
+            "alto": 29
+          },
+          "linea": 3,
+          "motivo": "'estadiantes' no existe en el vocabulario. La palabra mas cercana es 'estudiantes' (distancia de edicion 1)."
+        }
+      ],
+      "dudosas": []
+    },
+    {
+      "archivo": "img_037.png",
+      "dificultad": "media",
+      "texto_etiquetado": "Beca de excelencia académica / Más de cien empresas esarán presentes / Cupos lmitados por orden de llegada",
+      "texto_ocr": "Beca de excelencia académica Más de cien empresas esarán presentes Cupos Imitados por orden de llegada",
+      "decision": "CORREGIR",
+      "clasificacion_imagen": "VP",
+      "faltas_reales": [
+        "esarán",
+        "lmitados"
+      ],
+      "faltas_omitidas": [
+        {
+          "falta_real": "lmitados",
+          "correccion": "limitados",
+          "tokens_ocr_cercanos": [
+            {
+              "token_ocr": "Imitados",
+              "confianza": 93.0,
+              "estado": "ok"
+            }
+          ]
+        }
+      ],
+      "marcas_sin_correspondencia": [],
+      "faltas_detectadas": [
+        {
+          "palabra": "esarán",
+          "tipo": "letras",
+          "distancia": 1,
+          "sugerencias": [
+            "estarán",
+            "usarán",
+            "cesarán"
+          ],
+          "confianza_ocr": 91.0,
+          "caja": {
+            "x": 432,
+            "y": 173,
+            "ancho": 104,
+            "alto": 27
+          },
+          "linea": 2,
+          "motivo": "'esarán' no existe en el vocabulario. La palabra mas cercana es 'estarán' (distancia de edicion 1)."
+        }
+      ],
+      "dudosas": []
+    },
+    {
+      "archivo": "img_151.png",
+      "dificultad": "facil",
+      "texto_etiquetado": "Noche de talentos / Revisa la información en nueestro citio web / Cupos limitados por orden de llegada",
+      "texto_ocr": "Noche de talentos Revisa la información en nueestro citio web Cupos limitados por orden de llegada",
+      "decision": "CORREGIR",
+      "clasificacion_imagen": "VP",
+      "faltas_reales": [
+        "nueestro",
+        "citio"
+      ],
+      "faltas_omitidas": [
+        {
+          "falta_real": "citio",
+          "correccion": "sitio",
+          "tokens_ocr_cercanos": [
+            {
+              "token_ocr": "citio",
+              "confianza": 92.0,
+              "estado": "ok"
+            }
+          ]
+        }
+      ],
+      "marcas_sin_correspondencia": [],
+      "faltas_detectadas": [
+        {
+          "palabra": "nueestro",
+          "tipo": "letras",
+          "distancia": 1,
+          "sugerencias": [
+            "nuestro"
+          ],
+          "confianza_ocr": 90.0,
+          "caja": {
+            "x": 542,
+            "y": 186,
+            "ancho": 163,
+            "alto": 27
+          },
+          "linea": 2,
+          "motivo": "'nueestro' no existe en el vocabulario. La palabra mas cercana es 'nuestro' (distancia de edicion 1)."
+        }
+      ],
+      "dudosas": []
+    }
+  ],
+  "nota": "Se usa el emparejamiento del evaluador original (distancia de edición <= 1). Los tokens cercanos son pistas, no prueban la causa de una omisión."
+}

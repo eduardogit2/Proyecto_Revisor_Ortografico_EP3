@@ -1,0 +1,126 @@
+{
+  "ping": {
+    "estado": "ok"
+  },
+  "inferencias": [
+    {
+      "archivo": "img_006.png",
+      "respuesta": {
+        "modelo_version": "1.0.0",
+        "decision": "APROBAR",
+        "motivo_decision": "No se encontraron faltas de ortografia.",
+        "resumen": {
+          "palabras_leidas": 17,
+          "palabras_revisadas": 10,
+          "faltas": 0,
+          "dudosas": 0
+        },
+        "faltas": [],
+        "dudosas": [],
+        "texto_detectado": "Ceremonia de titulación Te esperamos en el auditorio principal Atención de lunes a viernes por la mañana",
+        "imagen": {
+          "ancho": 1200,
+          "alto": 366
+        },
+        "tiempo_ms": 205.7
+      }
+    },
+    {
+      "archivo": "img_013.png",
+      "respuesta": {
+        "modelo_version": "1.0.0",
+        "decision": "CORREGIR",
+        "motivo_decision": "Se encontraron 2 posible(s) falta(s) de ortografia. No publicar hasta corregirlas.",
+        "resumen": {
+          "palabras_leidas": 20,
+          "palabras_revisadas": 14,
+          "faltas": 2,
+          "dudosas": 0
+        },
+        "faltas": [
+          {
+            "palabra": "Atenkión",
+            "tipo": "letras",
+            "distancia": 1,
+            "sugerencias": [
+              "Atención"
+            ],
+            "confianza_ocr": 93.0,
+            "caja": {
+              "x": 60,
+              "y": 413,
+              "ancho": 121,
+              "alto": 22
+            },
+            "linea": 5,
+            "motivo": "'Atenkión' no existe en el vocabulario. La palabra mas cercana es 'Atención' (distancia de edicion 1)."
+          },
+          {
+            "palabra": "mñaana",
+            "tipo": "letras",
+            "distancia": 1,
+            "sugerencias": [
+              "mañana"
+            ],
+            "confianza_ocr": 91.0,
+            "caja": {
+              "x": 550,
+              "y": 413,
+              "ancho": 109,
+              "alto": 22
+            },
+            "linea": 5,
+            "motivo": "'mñaana' no existe en el vocabulario. La palabra mas cercana es 'mañana' (distancia de edicion 1)."
+          }
+        ],
+        "dudosas": [],
+        "texto_detectado": "Programa de práctica profesional La actividad es gratuita para todos los estudiantes Atenkión de lunes a viernes por la mñaana",
+        "imagen": {
+          "ancho": 1000,
+          "alto": 510
+        },
+        "tiempo_ms": 333.6
+      }
+    },
+    {
+      "archivo": "img_143.png",
+      "respuesta": {
+        "modelo_version": "1.0.0",
+        "decision": "CORREGIR",
+        "motivo_decision": "Se encontraron 1 posible(s) falta(s) de ortografia. No publicar hasta corregirlas.",
+        "resumen": {
+          "palabras_leidas": 17,
+          "palabras_revisadas": 11,
+          "faltas": 1,
+          "dudosas": 0
+        },
+        "faltas": [
+          {
+            "palabra": "Atencion",
+            "tipo": "tilde",
+            "distancia": 1,
+            "sugerencias": [
+              "Atención"
+            ],
+            "confianza_ocr": 96.0,
+            "caja": {
+              "x": 60,
+              "y": 270,
+              "ancho": 120,
+              "alto": 21
+            },
+            "linea": 3,
+            "motivo": "Falta una tilde (o dieresis): 'Atencion' deberia escribirse 'Atención'."
+          }
+        ],
+        "dudosas": [],
+        "texto_detectado": "Seminario de tecnología Aprende con especialistas de la industria Atencion de lunes a viernes por la mañana",
+        "imagen": {
+          "ancho": 1200,
+          "alto": 366
+        },
+        "tiempo_ms": 331.3
+      }
+    }
+  ]
+}

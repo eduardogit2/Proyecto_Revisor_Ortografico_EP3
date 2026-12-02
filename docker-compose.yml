@@ -1,0 +1,49 @@
+services:
+  modelo:
+    build: {context: ., dockerfile: Dockerfile.modelo}
+    environment:
+      OMP_THREAD_LIMIT: '1'
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://localhost:8080/ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+  api:
+    build: {context: ., dockerfile: Dockerfile.api}
+    environment:
+      API_KEY: ${API_KEY:?Crea el archivo .env primero}
+      LIMITE_POR_MINUTO: ${LIMITE_POR_MINUTO:-60}
+      MODELO_URL: http://modelo:8080
+    depends_on:
+      modelo: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://localhost:8000/salud')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  gateway:
+    build: ./gateway
+    environment:
+      HTTPS_PUBLICO: '8443'
+    ports: ['127.0.0.1:8443:443', '127.0.0.1:8081:80']
+    volumes: ['certificados:/etc/nginx/certs']
+    depends_on:
+      api: {condition: service_healthy}
+  dashboard:
+    build: {context: ., dockerfile: Dockerfile.dashboard}
+    environment:
+      API_URL: http://api:8000
+      API_KEY: ${API_KEY:?Crea el archivo .env primero}
+    ports: ['127.0.0.1:8501:8501']
+    depends_on:
+      api: {condition: service_healthy}
+  pruebas:
+    profiles: [herramientas]
+    build: {context: ., dockerfile: Dockerfile.pruebas}
+    volumes: ['.:/proyecto']
+    environment:
+      API_KEY: ${API_KEY:?Crea el archivo .env primero}
+      LIMITE_POR_MINUTO: ${LIMITE_POR_MINUTO:-60}
+volumes:
+  certificados:
