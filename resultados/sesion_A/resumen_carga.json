@@ -1,0 +1,29 @@
+[
+  {
+    "replicas": 1,
+    "p50_ms": "400",
+    "p95_ms": "560",
+    "p99_ms": "690",
+    "req_s": "9.707959234703",
+    "errores_pct": 0.0,
+    "solicitudes": 575
+  },
+  {
+    "replicas": 2,
+    "p50_ms": "180",
+    "p95_ms": "380",
+    "p99_ms": "460",
+    "req_s": "14.77391759366362",
+    "errores_pct": 0.0,
+    "solicitudes": 861
+  },
+  {
+    "replicas": 3,
+    "p50_ms": "140",
+    "p95_ms": "300",
+    "p99_ms": "370",
+    "req_s": "16.166864308955375",
+    "errores_pct": 0.0,
+    "solicitudes": 959
+  }
+]

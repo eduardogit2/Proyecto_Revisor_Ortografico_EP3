@@ -1,5 +1,5 @@
- Container revisor-ortografico-ep3-pruebas-run-4c5b8be49b07 Creating 
- Container revisor-ortografico-ep3-pruebas-run-4c5b8be49b07 Created 
+ Container revisor-ortografico-ep3-pruebas-run-ea88a36d7767 Creating 
+ Container revisor-ortografico-ep3-pruebas-run-ea88a36d7767 Created 
 Evaluando 60 imagenes de 'test' con el modelo 1.0.0...
 
 grupo     imgs | IMAGEN  acc   prec  recall   F1  | PALABRA  prec  recall   F1   sug.top1  (TP FP FN)

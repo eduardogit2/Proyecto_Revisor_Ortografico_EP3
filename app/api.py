@@ -1,4 +1,3 @@
-"""API empresarial: valida las solicitudes y consume el modelo por HTTP."""
 import io
 import os
 import secrets
@@ -10,7 +9,7 @@ from uuid import uuid4
 import httpx
 from fastapi import Depends, FastAPI, File, HTTPException, UploadFile, Security
 from fastapi.security import APIKeyHeader
-from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import Image, UnidentifiedImageError
 
 MAX_BYTES = 5 * 1024 * 1024
 TIPOS = {'image/png': 'PNG', 'image/jpeg': 'JPEG'}
@@ -88,13 +87,19 @@ def crear_app(clave, limite=60, modelo_url='http://modelo:8080', backend=None):
         try:
             resultado = consultar(datos, tipo)
             campos = {'decision', 'motivo_decision', 'resumen', 'faltas', 'dudosas', 'texto_detectado'}
-            if not isinstance(resultado, dict) or not campos <= resultado.keys() or resultado['decision'] not in ('APROBAR','CORREGIR','REVISION_MANUAL'):
+            if (not isinstance(resultado, dict)
+                    or not campos <= resultado.keys()
+                    or resultado['decision'] not in ('APROBAR', 'CORREGIR', 'REVISION_MANUAL')):
                 raise ValueError('Respuesta del modelo inválida')
         except (httpx.HTTPError, ValueError, TypeError, KeyError):
             with lock:
                 errores['modelo'] += 1
             raise HTTPException(502, 'No se pudo obtener respuesta del modelo')
-        resultado = {**resultado, 'id': str(uuid4()), 'latencia_ms': round((time.perf_counter()-t0)*1000, 2)}
+        resultado = {
+            **resultado,
+            'id': str(uuid4()),
+            'latencia_ms': round((time.perf_counter() - t0) * 1000, 2)
+        }
         with lock:
             historial.appendleft({'id': resultado['id'], 'decision': resultado['decision'],
                                   'resumen': resultado['resumen'], 'latencia_ms': resultado['latencia_ms']})
@@ -112,14 +117,14 @@ def crear_app(clave, limite=60, modelo_url='http://modelo:8080', backend=None):
         with lock:
             n = sum(decisiones.values())
             fallas = sum(errores.values())
-            return {'latencia_ms': {f'p{p}': percentil(latencias, p) for p in (50,95,99)},
+            return {'latencia_ms': {f'p{p}': percentil(latencias, p) for p in (50, 95, 99)},
                     'decisiones': dict(decisiones), 'revisiones_exitosas': n, 'errores_modelo': fallas,
-                    'tasa_error_modelo_pct': round(100*fallas/max(n+fallas,1),2),
-                    'revisiones_por_segundo': round(n/max(time.monotonic()-inicio,0.001),3),
+                    'tasa_error_modelo_pct': round(100 * fallas / max(n + fallas, 1),2),
+                    'revisiones_por_segundo': round(n / max(time.monotonic() - inicio, 0.001),3),
                     'alcance': 'solo esta réplica; latencia de las últimas 1000 revisiones exitosas'}
     return app
 
 
 def crear_app_desde_entorno():
-    return crear_app(os.environ['API_KEY'], int(os.getenv('LIMITE_POR_MINUTO','60')),
-                     os.getenv('MODELO_URL','http://modelo:8080'))
+    return crear_app(os.environ['API_KEY'], int(os.getenv('LIMITE_POR_MINUTO', '60')),
+                     os.getenv('MODELO_URL', 'http://modelo:8080'))

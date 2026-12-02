@@ -17,25 +17,31 @@ def revisar(datos):
     return r.json()
 
 
-def test_limpia_real(img_limpia): assert revisar(img_limpia.read_bytes())['decision']=='APROBAR'
+def test_limpia_real(img_limpia):
+    assert revisar(img_limpia.read_bytes())['decision']=='APROBAR'
 
 def test_falta_real(img_con_falta):
-    r=revisar(img_con_falta[0].read_bytes()); assert r['decision']=='CORREGIR' and r['faltas']
+    r=revisar(img_con_falta[0].read_bytes())
+    assert r['decision']=='CORREGIR' and r['faltas']
 
 def test_sin_texto_real():
-    b=io.BytesIO(); Image.new('RGB',(800,400),'white').save(b,'PNG')
+    b=io.BytesIO()
+    Image.new('RGB',(800,400),'white').save(b,'PNG')
     assert revisar(b.getvalue())['decision']=='REVISION_MANUAL'
 
 def test_borrosa_real(img_con_falta):
     b=io.BytesIO()
-    with Image.open(img_con_falta[0]) as im: im.convert('RGB').filter(ImageFilter.GaussianBlur(50)).save(b,'PNG')
-    r=revisar(b.getvalue()); assert r['decision']=='REVISION_MANUAL', r
+    with Image.open(img_con_falta[0]) as im:
+        im.convert('RGB').filter(ImageFilter.GaussianBlur(50)).save(b,'PNG')
+    r=revisar(b.getvalue())
+    assert r['decision']=='REVISION_MANUAL', r
 
 def test_tilde_real(etiquetas):
     # Se utiliza una imagen real de test cuyo error de tilde está etiquetado.
     fila=next(f for f in etiquetas if f['particion']=='test' and 'tilde' in f['tipos'] and f['dificultad']=='facil')
     p=Path(__file__).resolve().parents[1]/'datos'/'imagenes'/fila['archivo']
-    r=revisar(p.read_bytes()); assert any(x['tipo']=='tilde' for x in r['faltas']), r
+    r=revisar(p.read_bytes())
+    assert any(x['tipo']=='tilde' for x in r['faltas']), r
 
 # Contrato y seguridad del servicio operativo, no de un sustituto de OCR.
 def test_salud_real():

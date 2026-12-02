@@ -1,11 +1,24 @@
-"""Ejecuta verificador original desde el contenedor de pruebas y guarda su salida."""
 import subprocess
-from pathlib import Path
 import sys
-RAIZ=Path(__file__).resolve().parents[1]
-# El shell expande las variables dentro del contenedor: no se imprime la clave.
-cmd=['docker','compose','run','--rm','pruebas','sh','-c','python verificar_contrato.py --url https://gateway --clave "$API_KEY" --limite "$LIMITE_POR_MINUTO"']
-with open(RAIZ/'resultados'/'contrato_docker.txt','w',encoding='utf-8') as f:
-    p=subprocess.run(cmd,cwd=RAIZ,stdout=f,stderr=subprocess.STDOUT)
-print((RAIZ/'resultados'/'contrato_docker.txt').read_text(encoding='utf-8'))
-sys.exit(p.returncode)
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+def main():
+    # El verificador agota el rate limit. Empezamos con el contador limpio.
+    print('Reiniciando la API (se limpia el historial en memoria).', flush=True)
+    subprocess.run(['docker', 'compose', 'restart', 'api'], cwd=RAIZ, check=True)
+    subprocess.run(['docker', 'compose', 'up', '-d', '--no-deps', '--wait', 'api'], cwd=RAIZ, check=True)
+
+    destino = RAIZ / 'resultados' / 'contrato_docker.txt'
+    comando = ['docker', 'compose', 'run', '--rm', 'pruebas', 'sh', '-c',
+               'python verificar_contrato.py --url https://gateway --clave "$API_KEY" --limite "$LIMITE_POR_MINUTO"']
+    with destino.open('w', encoding='utf-8') as archivo:
+        proceso = subprocess.run(comando, cwd=RAIZ, stdout=archivo, stderr=subprocess.STDOUT)
+    print(destino.read_text(encoding='utf-8'))
+    return proceso.returncode
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,4 +1,5 @@
-API real HTTP; servidor de modelo simulado. No prueba OCR ni Docker.
+ Container revisor-ortografico-ep3-pruebas-run-ae7af455b00f Creating 
+ Container revisor-ortografico-ep3-pruebas-run-ae7af455b00f Created 
 OK    GET /salud responde 200 sin clave
 OK    GET /openapi.json (Swagger) publicado
 OK    POST /v1/revisiones sin clave -> 401

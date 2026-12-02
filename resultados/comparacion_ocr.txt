@@ -1,4 +1,4 @@
- Container revisor-ortografico-ep3-pruebas-run-26626881a9fb Creating 
- Container revisor-ortografico-ep3-pruebas-run-26626881a9fb Created 
+ Container revisor-ortografico-ep3-pruebas-run-78d6e3ae6fb6 Creating 
+ Container revisor-ortografico-ep3-pruebas-run-78d6e3ae6fb6 Created 
 0 {'imagen': {'accuracy': 0.9833, 'precision': 0.9706, 'recall': 1.0, 'f1': 0.9851, 'matriz': {'TP': 33, 'TN': 26, 'FP': 1}, 'imagenes': 60}, 'palabra': {'precision': 0.9796, 'recall': 0.9412, 'f1': 0.96, 'tp': 48, 'fp': 1, 'fn': 3, 'sugerencia_top1': 0.9583}} {'CORREGIR': 34, 'APROBAR': 26}
 60 {'imagen': {'accuracy': 0.9833, 'precision': 0.9706, 'recall': 1.0, 'f1': 0.9851, 'matriz': {'TP': 33, 'TN': 26, 'FP': 1}, 'imagenes': 60}, 'palabra': {'precision': 0.9787, 'recall': 0.902, 'f1': 0.9388, 'tp': 46, 'fp': 1, 'fn': 5, 'sugerencia_top1': 0.9565}} {'CORREGIR': 32, 'APROBAR': 26, 'REVISION_MANUAL': 2}

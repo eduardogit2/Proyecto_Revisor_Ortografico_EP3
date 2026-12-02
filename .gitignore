@@ -5,3 +5,10 @@ __pycache__/
 *.pyc
 *.key
 *.crt
+
+.env.*
+!.env.example
+*.zip
+.vscode/
+Thumbs.db
+.DS_Store

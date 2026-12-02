@@ -1,16 +1,32 @@
-"""Pruebas reales y reevaluación del OCR. Ejecutar con una réplica y límite normal."""
-from pathlib import Path
 import subprocess
 import sys
-R=Path(__file__).resolve().parents[1]
+from pathlib import Path
 
-def ejecutar(nombre,*args):
-    with open(R/'resultados'/nombre,'w',encoding='utf-8') as f:
-        p=subprocess.run(['docker','compose','run','--rm',*args],cwd=R,stdout=f,stderr=subprocess.STDOUT)
-    print((R/'resultados'/nombre).read_text(encoding='utf-8'))
-    return p.returncode
+RAIZ = Path(__file__).resolve().parents[1]
 
-codigos=[ejecutar('pytest_docker.txt','-e','URL_INTEGRACION=https://gateway','pruebas','pytest','pruebas','-v'),
-         ejecutar('evaluacion_docker.txt','pruebas','python','entrenamiento/evaluar.py','--salida','resultados/evaluacion_repetida.json'),
-         ejecutar('comparacion_ocr.txt','pruebas','python','entrenamiento/comparar_mejora.py')]
-sys.exit(int(any(codigos)))
+
+def ejecutar(nombre, *args):
+    destino = RAIZ / 'resultados' / nombre
+    with destino.open('w', encoding='utf-8') as archivo:
+        proceso = subprocess.run(['docker', 'compose', 'run', '--rm', *args],
+                                 cwd=RAIZ, stdout=archivo, stderr=subprocess.STDOUT)
+    print(destino.read_text(encoding='utf-8'))
+    return proceso.returncode
+
+
+def main():
+    # Evita que las pruebas anteriores provoquen errores 429 en la integración.
+    print('Reiniciando la API (se limpia el historial en memoria).', flush=True)
+    subprocess.run(['docker', 'compose', 'restart', 'api'], cwd=RAIZ, check=True)
+    subprocess.run(['docker', 'compose', 'up', '-d', '--no-deps', '--wait', 'api'], cwd=RAIZ, check=True)
+
+    pruebas = ejecutar('pytest_docker.txt', '-e', 'URL_INTEGRACION=https://gateway',
+                       'pruebas', 'pytest', 'pruebas', '-v')
+    evaluacion = ejecutar('evaluacion_docker.txt', 'pruebas', 'python', 'entrenamiento/evaluar.py',
+                          '--salida', 'resultados/evaluacion_repetida.json')
+    comparacion = ejecutar('comparacion_ocr.txt', 'pruebas', 'python', 'entrenamiento/comparar_mejora.py')
+    return int(any([pruebas, evaluacion, comparacion]))
+
+
+if __name__ == '__main__':
+    sys.exit(main())

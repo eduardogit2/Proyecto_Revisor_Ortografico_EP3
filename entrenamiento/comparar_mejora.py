@@ -16,11 +16,14 @@ salida={'particion':'test','nota':'Experimento exploratorio; confirmar en un con
 for umbral in [original,60]:
     rev.params['conf_ocr_min']=umbral
     metricas=calcular_metricas(rev,filas,ocr,con_sugerencias=True)
-    decisiones=Counter(); errores=[]
+    decisiones=Counter()
+    errores=[]
     for f in filas:
-        r=rev.revisar_palabras(ocr[f['archivo']]); decisiones[r['decision']]+=1
+        r=rev.revisar_palabras(ocr[f['archivo']])
+        decisiones[r['decision']]+=1
         if (r['decision']!='APROBAR') != (f['tiene_faltas']=='1'):
             errores.append({'archivo':f['archivo'],'etiqueta':f['tiene_faltas'],'decision':r['decision'], 'texto_detectado':r['texto_detectado'],'faltas':r['faltas']})
     salida['variantes'][str(umbral)]={'metricas':metricas,'decisiones':dict(decisiones),'errores_imagen':errores}
 (RAIZ/'resultados'/'comparacion_ocr.json').write_text(json.dumps(salida,ensure_ascii=False,indent=2),encoding='utf-8')
-for k,v in salida['variantes'].items(): print(k,v['metricas']['todas'],v['decisiones'])
+for k,v in salida['variantes'].items():
+    print(k,v['metricas']['todas'],v['decisiones'])
